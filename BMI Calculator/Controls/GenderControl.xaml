@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BMI_Calculator.Controls.GenderControl"
+             x:Name="this">
+
+    <!--Creating Bindable Template-->
+    <ContentView.ControlTemplate>
+        <ControlTemplate>
+
+            <!--GENDER  -->
+            <Border Background="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 25"
+                    Padding="0,15">
+
+                <HorizontalStackLayout HorizontalOptions="Center"
+                                       Spacing="10">
+
+                    <!--Bindable Property Location Of Image -->
+                    <Image Source="{TemplateBinding ImageSource}"
+                           HeightRequest="{OnPlatform 25, iOS=25}"
+                           WidthRequest="{OnPlatform 25, iOS=25}">
+                    </Image>
+
+                    <!--Bindable Property Text And Color-->
+                    <Label Text="{TemplateBinding LabelText}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{Binding TintColor, Source={x:Reference this}}"
+                           VerticalTextAlignment="Center">
+                    </Label>
+                </HorizontalStackLayout>
+            </Border>
+
+        </ControlTemplate>
+    </ContentView.ControlTemplate>
+</ContentView>

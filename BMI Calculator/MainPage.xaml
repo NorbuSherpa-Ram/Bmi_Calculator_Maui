@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:BMI_Calculator.Controls"
+             xmlns:local="clr-namespace:BMI_Calculator"
+             x:Class="BMI_Calculator.MainPage"
+             Shell.NavBarIsVisible="False"
+             x:DataType="local:BmiViewModel">
+    <!--Data -->
+
+
+
+    <Grid RowDefinitions="* , Auto">
+
+        <Border Grid.Row="0"
+                Padding="20, 20 , 20 , 0 "
+                StrokeThickness="0">
+
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0"
+                                     EndPoint="0,1">
+                    <GradientStop Color="#ea6c5d"
+                                  Offset="0.0" />
+                    <GradientStop Color="#e95263"
+                                  Offset="1.0" />
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <VerticalStackLayout Spacing="20">
+
+                <Label Text="GENDER"
+                       FontAttributes="Bold"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       Margin="0,20,0,20" />
+
+
+                <!--BUTTONS OPTIONS -->
+
+                <Grid ColumnDefinitions=" *, *"
+                      ColumnSpacing="10">
+
+                    <controls:GenderControl Grid.Column="0"
+                                            ImageSource="Resources/Images/male.png"
+                                            LabelText="Male"
+                                            ColorString="#e95263">
+                    </controls:GenderControl>
+
+                    <controls:GenderControl Grid.Column="1"
+                                            ImageSource="Resources/Images/female.png"
+                                            LabelText="Female"
+                                            ColorString="#e95263">
+                    </controls:GenderControl>
+
+                </Grid>
+
+                <Label Text="HEIGHT"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center">
+                </Label>
+
+                <Border  StrokeShape="RoundRectangle 25"
+                         HorizontalOptions="Center"
+                         Padding=" 10"
+                         BackgroundColor="Red"
+                         StrokeThickness="0">
+
+                    <Label Text="{Binding x:DataType='Slider',
+                              Source={x:Reference heightSlider},
+                              Path=Value,
+                              StringFormat='{0:F0} CM'}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center">
+                    </Label>
+                </Border>
+
+
+                <Slider x:Name="heightSlider"
+                        Maximum="300"
+                        Minimum="10"
+                        Value="50">
+                </Slider>
+
+
+
+                <Label Text="WEIGHT"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center">
+                </Label>
+
+                <Border  StrokeShape="RoundRectangle 25"
+                         HorizontalOptions="Center"
+                         Padding=" 10"
+                         BackgroundColor="Red"
+                         StrokeThickness="0">
+
+                    <Label Text="{Binding x:DataType='Slider', 
+                        Source={x:Reference weightSlider},                  
+                        Path=Value,                      
+                        StringFormat='{0:F0} KG'}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center">
+                    </Label>
+                </Border>
+
+                <Slider x:Name="weightSlider"
+                        Maximum="300"
+                        Minimum="10"
+                        Value="50">
+                </Slider>
+
+
+            </VerticalStackLayout>
+
+
+
+        </Border>
+
+
+        <Grid Grid.Row="1"
+              BackgroundColor="white">
+
+            <!--Button Is Template And On Clicking It Trigger Event On Clicked
+            isCalculated is BindingViewModel data used in namespace x:Datatype ="Local: .... -->
+            <controls:BmiButtonControl ImageSource="Resources/Images/arrow.png"
+                                       OnClicked="OnCalculateClicked"
+                                       IsVisible="{Binding isNotCalculated}">
+            </controls:BmiButtonControl>
+
+            <controls:BmiButtonControl ImageSource="Resources/Images/rotate.png"
+                                       OnClicked="OnResetClicked"
+                                       IsVisible="{Binding isCalculated}">
+            </controls:BmiButtonControl>
+
+
+            <VerticalStackLayout Padding=" 0, 50 , 0 , 30 "
+                                 IsVisible="{Binding isNotCalculated}">
+                <Label Text="Body mass index, or BMI, is used to determine Whether you are in a healthy weight range for yout height."
+                       FontSize="14"
+                       TextColor="Black"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"
+                       Padding="20 , 20, 20 , 0 " />
+
+                <Label Text="*This calculator shoud't be used for pregent women or children"
+                       FontSize="12"
+                       TextColor="Black"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"
+                       Padding="20" />
+
+            </VerticalStackLayout>
+
+
+            <VerticalStackLayout  Padding=" 0, 50 , 0 , 30 "
+                                  IsVisible="{Binding isCalculated}">
+
+                <Label Text="YOUR BMI"
+                       FontSize="20"
+                       TextColor="Black"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"
+                       HorizontalOptions="Start"
+                       Padding="20 , 20, 20 , 0 " />
+
+                <Label x:Name="bmiValueLabel"
+                       Text="{Binding bmi, StringFormat='{0:F2}'}"
+                       FontSize="45"
+                       TextColor="Red"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"
+                       HorizontalOptions="Start"
+                       Padding="20,0,20,0" />
+
+                <Label Text="{ Binding bmiStatus}"
+                       FontSize="18"
+                       TextColor="{Binding statusColor}"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"
+                       HorizontalOptions="Start"
+                       Padding="20 , 0, 20 , 0 " />
+
+            </VerticalStackLayout>
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
